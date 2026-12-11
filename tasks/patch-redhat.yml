@@ -6,7 +6,7 @@
   vars:
     package_mode: upgrade
 
-- name: PATH | reboot host
+- name: PATCH | reboot host
   ansible.builtin.include_role:
     name: deitkrachten.reboot
   vars:

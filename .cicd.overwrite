@@ -8,6 +8,13 @@ generic:
     Role for platform agnostic patching
   collections: []
 
+# Dependencies
+dependencies:
+  roles:
+    - deitkrachten.package
+    - deitkrachten.reboot
+  collections: []
+
 # Supported platforms
 #platforms:
 #  rhel7:
@@ -134,4 +141,6 @@ generic:
 # Molecule
 molecule:
   requirements:
-    roles_extra: []
+    roles_extra:
+      - deitkrachten.package
+      - deitkrachten.reboot

@@ -1,10 +1,16 @@
 ---
 
+# Execute pre patch commands
+patching_pre_execute: true
+
 # Command to execute before patching
-patching_pre_command: []
+patching_pre_cmds: []
+
+# Execute pre patch commands
+patching_post_execute: true
 
 # Command to execute after patching (and the optional reboot)
-patching_post_command: []
+patching_post_cmds: []
 
 # Should a reboot be enforced
 patching_enforce_reboot: false
@@ -14,3 +20,19 @@ patching_windows_categories:
   - SecurityUpdates
   - CriticalUpdates
   - UpdateRollups
+
+# Windows update list to patch
+patching_windows_accept_list: []
+
+# Windows update list to skip
+patching_windows_reject_list: []
+
+# Log file location
+# patching_windows_update_log_path: c:\windows\temp\update.log
+
+# Amount of seconds to wait after reboot before running post-commands
+patching_wait: 0
+
+# Default file to write pre/post command output to
+patching_linux_log: /var/log/patching/patching.log
+

@@ -1,7 +1,28 @@
 ---
 
-- name: POST-PATCH | command {{ item.command }}  # noqa ignore-errors
-  ansible.builtin.command:
-    cmd: "{{ item.command }}"
+- name: POST-PATCH | command {{ item.title | default(item.command) }}  # noqa ignore-errors
+  ansible.builtin.shell:
+    cmd: |
+      set -euo pipefail
+      log={{ item.log | default(patching_linux_log) }}
+      logdir=$(dirname $log)
+      [[ ! -d $logdir ]] && mkdir -p -m 755 $logdir
+      touch $log
+      chmod 640 $log
+      exec >> $log 2>&1
+      echo "----------------------------------------------------"
+      echo "Executing : {{ item.command }}"
+      echo "Phase     : post-command"
+      echo "Timestamp : $(date +'%Y%m%dT%H%M%S')"
+      echo "----------------------------------------------------"
+      {{ item.command }}
+      echo "----------------------------------------------------"
+  become: "{{ item.become | default(omit) }}"
+  become_user: "{{ item.become_user | default(omit) }}"
+  args:
+    executable: /bin/bash
   changed_when: true
   ignore_errors: "{{ item.ignore_errors | default(false) }}"
+  delegate_to: "{{ item.delegate_to | default(omit) }}"
+  environment:
+    PATH: "/usr/local/bin:{{ ansible_env.PATH }}"
