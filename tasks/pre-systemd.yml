@@ -5,3 +5,4 @@
     name: "{{ item.name }}"
     state: "{{ item.state | default('stopped') }}"
   ignore_errors: "{{ item.ignore_errors | default(true) }}"
+  delegate_to: "{{ item.delegate_to | default(omit) }}"

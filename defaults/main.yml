@@ -1,10 +1,16 @@
 ---
 
+# Execute pre patch commands
+patching_pre_execute: true
+
 # Command to execute before patching
-patching_pre_command: []
+patching_pre_cmds: []
+
+# Execute pre patch commands
+patching_post_execute: true
 
 # Command to execute after patching (and the optional reboot)
-patching_post_command: []
+patching_post_cmds: []
 
 # Should a reboot be enforced
 patching_enforce_reboot: false

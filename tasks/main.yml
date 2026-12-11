@@ -4,6 +4,7 @@
   ansible.builtin.include_tasks:
     file: pre-{{ item.type }}.yml
   loop: "{{ patching_pre_cmds }}"
+  when: patching_pre_execute | bool
 
 - name: PATCH | Execute patch commands
   ansible.builtin.include_tasks:
@@ -13,3 +14,4 @@
   ansible.builtin.include_tasks:
     file: post-{{ item.type }}.yml
   loop: "{{ patching_post_cmds }}"
+  when: patching_post_execute | bool
