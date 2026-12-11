@@ -1,0 +1,15 @@
+---
+
+- name: PRE-PATCH | Execute commands
+  ansible.builtin.include_tasks:
+    file: pre-{{ item.type }}.yml
+  loop: "{{ patching_pre_cmds }}"
+
+- name: PATCH | Execute patch commands
+  ansible.builtin.include_tasks:
+    file: patch-{{ ansible_facts['os_family'] | lower }}.yml
+
+- name: POST-PATCH | Execute commands
+  ansible.builtin.include_tasks:
+    file: post-{{ item.type }}.yml
+  loop: "{{ patching_post_cmds }}"

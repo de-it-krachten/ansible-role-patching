@@ -1,0 +1,13 @@
+---
+
+- name: PATCH | execute patching
+  ansible.builtin.include_role:
+    name: deitkrachten.package
+  vars:
+    package_mode: upgrade
+
+- name: PATH | reboot host
+  ansible.builtin.include_role:
+    name: deitkrachten.reboot
+  vars:
+    reboot_forced: "{{ patching_enforce_reboot | bool }}"

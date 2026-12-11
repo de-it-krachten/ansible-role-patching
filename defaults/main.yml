@@ -1,0 +1,16 @@
+---
+
+# Command to execute before patching
+patching_pre_command: []
+
+# Command to execute after patching (and the optional reboot)
+patching_post_command: []
+
+# Should a reboot be enforced
+patching_enforce_reboot: false
+
+# Windows categories to patch
+patching_windows_categories:
+  - SecurityUpdates
+  - CriticalUpdates
+  - UpdateRollups

@@ -1,0 +1,7 @@
+---
+
+- name: PRE | command {{ item.command }}  # noqa ignore-errors
+  ansible.builtin.command:
+    cmd: "{{ item.command }}"
+  changed_when: true
+  ignore_errors: "{{ item.ignore_errors | default(true) }}"

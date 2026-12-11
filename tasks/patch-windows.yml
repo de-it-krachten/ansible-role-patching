@@ -1,0 +1,15 @@
+---
+
+- name: Install Windows Updates
+  ansible.windows.win_updates:
+    category_names: "{{ patching_windows_categories }}"
+    accept_list: "{{ patching_windows_accept_list | default(omit) }}"
+    reject_list: "{{ patching_windows_reject_list | default(omit) }}"
+    reboot: true
+    reboot_timeout: 3600
+    log_path: "{{ patching_windows_update_log_path | default(omit) }}"
+  register: __win_updates
+  ignore_errors: true
+  until: (__win_updates.failed_update_count | default(99)) == 0
+  retries: 3
+  delay: 60
