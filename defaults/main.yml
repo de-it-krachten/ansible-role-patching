@@ -20,3 +20,6 @@ patching_windows_categories:
   - SecurityUpdates
   - CriticalUpdates
   - UpdateRollups
+
+# Amount of seconds to wait after reboot before running post-commands
+patching_wait: 0

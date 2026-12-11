@@ -1,6 +1,6 @@
 ---
 
-- name: POST_PATCH | systemd {{ item.name }} / state {{ item.state | default('started') }}  # noqa name[template] ignore-errors
+- name: POST-PATCH | service {{ item.name }} / state {{ item.state | default('started') }}  # noqa name[template] ignore-errors
   ansible.builtin.systemd_service:
     name: "{{ item.name }}"
     state: "{{ item.state | default('started') }}"

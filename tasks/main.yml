@@ -10,6 +10,10 @@
   ansible.builtin.include_tasks:
     file: patch-{{ ansible_facts['os_family'] | lower }}.yml
 
+- name: Wait for everything to start ({{ patching_wait }} seconds)
+  ansible.builtin.pause:
+    seconds: "{{ patching_wait | int }}"
+
 - name: POST-PATCH | Execute commands
   ansible.builtin.include_tasks:
     file: post-{{ item.type }}.yml
