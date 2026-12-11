@@ -3,11 +3,14 @@
 - name: PRE-PATCH | command {{ item.title | default(item.command) }}  # noqa ignore-errors
   ansible.builtin.shell:
     cmd: |
-      log={{ item.log | default('/tmp/pre-patch.log') }}
+      log={{ item.log | default(patching_linux_log) }}
+      touch $log
+      chmod 644 $log
       exec >> $log 2>&1
       echo "----------------------------------------------------"
       echo "Executing : {{ item.command }}"
-      echo "Time      : $(date +'%Y-%m-%d %H:%M:%S')"
+      echo "Phase     : pre-command"
+      echo "Timestamp : $(date +'%Y%m%dT%H%M%S')"
       echo "----------------------------------------------------"
       {{ item.command }}
       echo "----------------------------------------------------"
@@ -18,6 +21,5 @@
   changed_when: true
   ignore_errors: "{{ item.ignore_errors | default(true) }}"
   delegate_to: "{{ item.delegate_to | default(omit) }}"
-  register: __pre_commands
   environment:
     PATH: "/usr/local/bin:{{ ansible_env.PATH }}"

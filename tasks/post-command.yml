@@ -3,11 +3,14 @@
 - name: POST-PATCH | command {{ item.title | default(item.command) }}  # noqa ignore-errors
   ansible.builtin.shell:
     cmd: |
-      log={{ item.log | default('/tmp/post-patch.log') }}
+      log={{ item.log | default(patching_linux_log) }}
+      touch $log
+      chmod 644 $log
       exec >> $log 2>&1
       echo "----------------------------------------------------"
       echo "Executing : {{ item.command }}"
-      echo "Time      : $(date +'%Y-%m-%d %H:%M:%S')"
+      echo "Phase     : post-command"
+      echo "Timestamp : $(date +'%Y%m%dT%H%M%S')"
       echo "----------------------------------------------------"
       {{ item.command }}
       echo "----------------------------------------------------"

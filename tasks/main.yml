@@ -1,5 +1,13 @@
 ---
 
+- name: Create log location
+  ansible.builtin.file:
+    path: "{{ patching_linux_log | dirname }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
 - name: PRE-PATCH | Execute commands
   ansible.builtin.include_tasks:
     file: pre-{{ item.type }}.yml

@@ -23,3 +23,7 @@ patching_windows_categories:
 
 # Amount of seconds to wait after reboot before running post-commands
 patching_wait: 0
+
+# Default file to write pre/post command output to
+patching_linux_log: /var/log/patching/patching.log
+
