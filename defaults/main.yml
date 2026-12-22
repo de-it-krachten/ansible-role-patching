@@ -6,7 +6,10 @@ patching_pre_execute: true
 # Command to execute before patching
 patching_pre_cmds: []
 
-# Execute pre patch commands
+# Execute the actual patching
+patching_execute: true
+
+# Execute post patch commands
 patching_post_execute: true
 
 # Command to execute after patching (and the optional reboot)

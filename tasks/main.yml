@@ -9,6 +9,7 @@
 - name: PATCH | Execute patch commands
   ansible.builtin.include_tasks:
     file: patch-{{ ansible_facts['os_family'] | lower }}.yml
+  when: patching_execute | bool
 
 - name: Wait for everything to start ({{ patching_wait }} seconds)
   ansible.builtin.pause:
